@@ -1,0 +1,51 @@
+# =============================================
+# Video SOP AI — Python Dependencies
+# =============================================
+# Install with: pip install -r requirements.txt
+#
+# GPU (CUDA) users: install PyTorch separately first:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+
+# ── Core ──────────────────────────────────────
+torch>=2.0.0
+torchvision>=0.15.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+Pillow>=10.0.0
+PyYAML>=6.0
+
+# ── Object Detection ──────────────────────────────────────────────
+ultralytics>=8.0.0          # YOLOv8 / YOLOv9
+
+# ── Hand Detection (Stage 2) ───────────────────────────────────────
+# PRIMARY: MediaPipe HandLandmarker
+#   Install: pip install mediapipe>=0.10.0
+#   Source:  https://github.com/google-ai-edge/mediapipe
+mediapipe>=0.10.0
+
+# SECONDARY (optional): 100DOH — ego-video hand+object detector
+#   Best for assembly-line / POV cameras with gloved hands.
+#   Install: git clone https://github.com/ddshan/hand_object_detector
+#            Download weights from Google Drive (linked in repo README)
+#            Set env var: HAND_OBJECT_DETECTOR_PATH=<path to cloned repo>
+#   No pip install — add repo to sys.path via env var (handled in hand_detector.py)
+
+# HaGRID — dataset for fine-tuning YOLO on hands (optional, Stage 2 improvement)
+#   Use if you want to merge hand+object detection into a single YOLO pass.
+#   Clone:   git clone https://github.com/hukenovs/hagrid
+#   Then:    ObjectDetector.fine_tune("hagrid_data.yaml", base_weights="yolov8n.pt")
+
+# ── Tracking ──────────────────────────────────
+supervision>=0.16.0         # ByteTrack + annotation utilities
+
+# ── Action Recognition + VLMs ─────────────────
+transformers>=4.35.0        # VideoMAE, InstructBLIP, LLaVA (HF)
+accelerate>=0.24.0          # Multi-device model loading
+
+# ── LLM ───────────────────────────────────────
+openai>=1.0.0               # GPT-4o-mini / GPT-4o
+requests>=2.31.0            # Local Ollama API calls
+
+# ── Dev / Testing ─────────────────────────────
+pytest>=7.4.0
+pytest-cov>=4.1.0

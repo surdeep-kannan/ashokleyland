@@ -1,0 +1,23 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-primary: #0052cc;
+  --color-primary-light: #4c9aff;
+  --color-primary-dark: #0747a6;
+  --color-bg-main: #f4f5f7;
+  --color-bg-card: #ffffff;
+  --color-text-main: #172b4d;
+  --color-text-dim: #5e6c84;
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-bg-main)] text-[var(--color-text-main)] font-sans m-0 p-0 overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white border border-gray-200 shadow-lg rounded-xl;
+  }
+}

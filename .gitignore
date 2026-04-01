@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+venv/
+venv_linux/
+.env
+
+# Node/Vite
+node_modules/
+dist/
+dist-electron/
+.npm/
+
+# Logs & Output
+output/
+events.json
+sop_output.md
+*.log
+
+# Video / Models
+*.mp4
+*.avi
+*.task
+*.pt
